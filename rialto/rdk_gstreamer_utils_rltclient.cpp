@@ -109,7 +109,7 @@ namespace rdk_gstreamer_utils {
     }
     bool IntialVolSettingNeeded()
     {
-        return true;
+        return false;
     }
     bool isSocAudioFadeSupported()
     {
@@ -295,11 +295,21 @@ namespace rdk_gstreamer_utils {
                 g_object_set( G_OBJECT(element), "limit-buffering-ms", 1500, NULL); /* limit to 1500ms for faster audio switching */
                 LOG_RGU( "setting use-buffering FALSE\n" );
                 g_object_set( G_OBJECT(element), "use-buffering", FALSE, NULL);
+				
+				if (g_object_class_find_property(G_OBJECT_GET_CLASS(element), "report-output-protection"))
+				{
+					g_object_set(element, "report-output-protection", TRUE, NULL);
+				}				
             }
             if (g_strrstr(elementName, "rialtomsevideosink")) {
                     gboolean enableSyncmodeStreaming = (mPassthroughEnabled) ? FALSE : TRUE;
                     LOG_RGU( "setting syncmode-streaming %s\n", (mPassthroughEnabled) ? "FALSE" : "TRUE" );
                     g_object_set(G_OBJECT(element), "syncmode-streaming", enableSyncmodeStreaming, NULL);
+
+					if (g_object_class_find_property(G_OBJECT_GET_CLASS(element), "report-output-protection"))
+					{
+						g_object_set(element, "report-output-protection", TRUE, NULL);
+					}
             }
            g_free(elementName);
         }
