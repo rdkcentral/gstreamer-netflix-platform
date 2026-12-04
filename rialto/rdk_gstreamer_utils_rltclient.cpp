@@ -28,6 +28,7 @@
 #define PLATFORM_VIDEODECODER "rialtomsevideosink"
 #define PLATFORM_BUFFERUNDERFLOW_SIGNAL "buffer-underflow-callback"
 #define PLATFORM_UIAUDIO_SINK "rialtowebaudiosink"
+#define GST_BUFFER_FLAG_NF_KEYFRAME (GST_BUFFER_FLAG_LAST << 1)
 
 using namespace std;
 namespace rdk_gstreamer_utils {
@@ -109,7 +110,7 @@ namespace rdk_gstreamer_utils {
     }
     bool IntialVolSettingNeeded()
     {
-        return false;
+        return true;
     }
     bool isSocAudioFadeSupported()
     {
