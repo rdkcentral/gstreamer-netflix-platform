@@ -406,7 +406,16 @@ namespace rdk_gstreamer_utils {
     
     void setKeyFrameFlag(GstBuffer *gstBuffer,bool val)
     {
-        // no op. To be implemented if required later
+        LOG_RGU("setKeyFrameFlag");
+		
+        if (val)
+        {
+            GST_BUFFER_FLAG_SET(gstBuffer, GST_BUFFER_FLAG_NF_KEYFRAME);
+        }
+        else
+        {
+            GST_BUFFER_FLAG_UNSET(gstBuffer, GST_BUFFER_FLAG_NF_KEYFRAME);
+        }
         return;
     }
     bool getDelayTimerEnabled()
