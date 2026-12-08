@@ -290,16 +290,30 @@ namespace rdk_gstreamer_utils {
         gchar* elementName = gst_element_get_name(element);
         if (elementName) {
             LOG_RGU( "dElementAdded - Element Name = %s", elementName);
-            if (g_strrstr(elementName, "rialtomseaudiosink")) {
+            if (g_strrstr(elementName, "rialtomseaudiosink"))
+            {
                 LOG_RGU( "limit-buffering-ms 1500\n" );
                 g_object_set( G_OBJECT(element), "limit-buffering-ms", 1500, NULL); /* limit to 1500ms for faster audio switching */
                 LOG_RGU( "setting use-buffering FALSE\n" );
                 g_object_set( G_OBJECT(element), "use-buffering", FALSE, NULL);
+
+				if (g_object_class_find_property(G_OBJECT_GET_CLASS(element), "report-output-protection"))
+				{
+					LOG_RGU( "report-output-protection enabled for rialtomseaudiosink\n" );
+					g_object_set(element, "report-output-protection", TRUE, NULL);
+				}
             }
-            if (g_strrstr(elementName, "rialtomsevideosink")) {
-                    gboolean enableSyncmodeStreaming = (mPassthroughEnabled) ? FALSE : TRUE;
-                    LOG_RGU( "setting syncmode-streaming %s\n", (mPassthroughEnabled) ? "FALSE" : "TRUE" );
-                    g_object_set(G_OBJECT(element), "syncmode-streaming", enableSyncmodeStreaming, NULL);
+            if (g_strrstr(elementName, "rialtomsevideosink"))
+            {
+                gboolean enableSyncmodeStreaming = (mPassthroughEnabled) ? FALSE : TRUE;
+                LOG_RGU( "setting syncmode-streaming %s\n", (mPassthroughEnabled) ? "FALSE" : "TRUE" );
+                g_object_set(G_OBJECT(element), "syncmode-streaming", enableSyncmodeStreaming, NULL);
+
+                if (g_object_class_find_property(G_OBJECT_GET_CLASS(element), "report-output-protection"))
+                {
+                    LOG_RGU( "report-output-protection enabled for rialtomsevideosink\n" );
+                    g_object_set(element, "report-output-protection", TRUE, NULL);
+                }
             }
            g_free(elementName);
         }
