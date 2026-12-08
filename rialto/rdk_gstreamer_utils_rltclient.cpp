@@ -109,7 +109,7 @@ namespace rdk_gstreamer_utils {
     }
     bool IntialVolSettingNeeded()
     {
-        return true;
+        return false;
     }
     bool isSocAudioFadeSupported()
     {
