@@ -28,7 +28,6 @@
 #define PLATFORM_VIDEODECODER "rialtomsevideosink"
 #define PLATFORM_BUFFERUNDERFLOW_SIGNAL "buffer-underflow-callback"
 #define PLATFORM_UIAUDIO_SINK "rialtowebaudiosink"
-#define GST_BUFFER_FLAG_NF_KEYFRAME (GST_BUFFER_FLAG_LAST << 1)
 
 using namespace std;
 namespace rdk_gstreamer_utils {
@@ -409,17 +408,7 @@ namespace rdk_gstreamer_utils {
     
     void setKeyFrameFlag(GstBuffer *gstBuffer,bool val)
     {
-        LOG_RGU("setKeyFrameFlag");
-
-        if (val)
-        {
-            GST_BUFFER_FLAG_SET(gstBuffer, GST_BUFFER_FLAG_NF_KEYFRAME);
-        }
-        else
-        {
-            GST_BUFFER_FLAG_UNSET(gstBuffer, GST_BUFFER_FLAG_NF_KEYFRAME);
-        }
-
+        // no op. To be implemented if required later
         return;
     }
     bool getDelayTimerEnabled()
